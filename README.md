@@ -12,3 +12,8 @@ Pour telecharger les données :
 ./scripts/download_data.sh 
 ```
 
+Pour lint le projet : 
+
+```bash
+make lint
+```
