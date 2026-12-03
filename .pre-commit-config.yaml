@@ -1,0 +1,13 @@
+repos:
+  - repo: https://github.com/sqlfluff/sqlfluff
+    rev: 3.4.2  # Use the latest stable version
+    hooks:
+      - id: sqlfluff-lint
+        additional_dependencies:  # dbt extras for templating and your dialect
+          - 'sqlfluff-templater-dbt'
+          - 'dbt-databricks==1.7.2'  # For Databricks; match to your dbt version (check with dbt --version)
+        args: [--dialect, snowflake] 
+        types: [sql]  # Only run on .sql files
+      - id: sqlfluff-fix  # Optional: Auto-fix fixable issues (e.g., indentation)
+        args: [--dialect, snowflake]
+        types: [sql]

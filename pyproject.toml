@@ -7,7 +7,9 @@ authors = [
     { name = "Corentin DEVROUETE", email = "corentindevrouete.pro@gmail.com" }
 ]
 requires-python = ">=3.14.7"
-dependencies = []
+dependencies = [
+    "ruff>=0.17.6",
+]
 
 [project.scripts]
 olist-data-platform = "olist_data_platform:main"
@@ -15,3 +17,23 @@ olist-data-platform = "olist_data_platform:main"
 [build-system]
 requires = ["uv_build>=0.12.5,<0.13.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+    "sqlfluff>=4.5.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"   # à adapter à ta version de Python
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]  # erreurs, imports triés, bugs courants, syntaxe moderne
+
+[tool.sqlfluff.core]
+dialect = "snowflake"   
+max_line_length = 100
+
+[tool.sqlfluff.indentation]
+tab_space_size = 4
